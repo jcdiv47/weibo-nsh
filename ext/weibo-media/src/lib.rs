@@ -7,6 +7,8 @@
 //! `available()` is false and the app saves another way (the desktops' Downloads folder) or shares.
 
 use nsh_core::prelude::*;
+// Only TSX uses it (`Share` from "nsh-extra"); `nsh` links it as a dependency of this crate.
+use nsh_extra as _;
 
 #[native_module("weibo-media")]
 fn native(registry: &mut Registry) {

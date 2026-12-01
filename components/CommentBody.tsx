@@ -87,7 +87,10 @@ export async function toggleCommentLike(c: Comment) {
 export function CommentFooter(props: { comment: Comment; onReply: () => void; onRepost: () => void }) {
   const c = () => props.comment;
   const like = () => commentLikeOf(c());
-  const meta = () => [relativeTime(c().createdAt), c().region && t("post.comment_region", { region: c().region })].filter(Boolean).join(" · ");
+  const meta = () => {
+    const region = c().region;
+    return [relativeTime(c().createdAt), region && t("post.comment_region", { region })].filter(Boolean).join(" · ");
+  };
   return (
     <View class="flex-row items-center gap-2 pt-0.5">
       <Text class="shrink text-xs text-ink-2 line-clamp-1">{meta()}</Text>
