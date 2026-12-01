@@ -1,0 +1,51 @@
+{
+  "messages": [
+    {
+      "id": "512345678901234500",
+      "from_uid": "0",
+      "content": "Alice joined the group",
+      "time": 1796099000,
+      "media_type": 0,
+      "type": 321,
+      "sub_type": 321
+    },
+    {
+      "id": "512345678901234501",
+      "from_uid": "10001",
+      "from_user": {
+        "id": "10001",
+        "screen_name": "Alice",
+        "profile_image_url": "//tvax1.sinaimg.cn/alice.jpg"
+      },
+      "content": "Look at this post http://t.cn/A6TestPost [允悲]",
+      "time": 1796099500,
+      "media_type": 0,
+      "type": 321,
+      "sub_type": 0,
+      "url_objects": [
+        {
+          "info": {
+            "url_short": "http://t.cn/A6TestPost",
+            "url_long": "https://weibo.com/10001/P12345678",
+            "title": "微博正文"
+          }
+        }
+      ]
+    },
+    {
+      "id": "512345678901234502",
+      "from_uid": "10002",
+      "from_user": {
+        "id": "10002",
+        "screen_name": "Bob",
+        "avatar_large": "http://tvax2.sinaimg.cn/bob.jpg"
+      },
+      "content": "分享图片",
+      "time": 1796100000,
+      "media_type": 1,
+      "type": 0,
+      "sub_type": 0,
+      "fids": ["5123456789012999"]
+    }
+  ]
+}

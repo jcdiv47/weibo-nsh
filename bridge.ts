@@ -202,6 +202,12 @@ export const weibo = new Channel(`${WEIBO_ORIGIN}/robots.txt`, () =>
 );
 /** s.weibo.com's search pages; idles on its icon, the one plain file it serves. */
 export const search = new Channel("https://s.weibo.com/favicon.ico");
+/**
+ * api.weibo.com's WebIM endpoints (group chat); idles on a tiny 200 JSON config endpoint because
+ * `/robots.txt` and `/favicon.ico` return 502 on api.weibo.com.
+ */
+export const CHAT_SOURCE = "209678993";
+export const chat = new Channel(`https://api.weibo.com/webim/query_config.json?source=${CHAT_SOURCE}`);
 
 /**
  * weibo.com's own sign-out, as its menu's 退出 runs it (`logout()` in its app): Sina's SSO ends the
@@ -290,4 +296,44 @@ export async function getSearchPage(path: string): Promise<string> {
   }
   if (answer.status !== 200) throw new Error(`s.weibo.com answered ${answer.status} for ${path}`);
   return answer.text ?? "";
+}
+
+/**
+ * Error code api.weibo.com returns when the `.weibo.com` `SUB` session cookie is missing or
+ * expired (`error_code: 21301`).
+ */
+const CHAT_NOT_SIGNED_IN = 21301;
+
+function checkChatAnswer(answer: PageAnswer, path: string): Record<string, unknown> {
+  const json = answer.json as { error?: string; error_code?: number } | null;
+  if (signedOut(answer) || !json || json.error_code === CHAT_NOT_SIGNED_IN) {
+    session.set("login");
+    throw new NotSignedIn();
+  }
+  if (json.error) {
+    throw new Error(json.error);
+  }
+  if (answer.status < 200 || answer.status >= 300) {
+    throw new Error(`api.weibo.com answered ${answer.status} for ${path}`);
+  }
+  return json as Record<string, unknown>;
+}
+
+/**
+ * GETs an api.weibo.com WebIM endpoint (`/webim/...`) as the signed-in page, adding `source` and a
+ * timestamp as api.weibo.com/chat's own client does.
+ */
+export async function chatGet<T = any>(path: string): Promise<T> {
+  const sep = path.includes("?") ? "&" : "?";
+  const url = `${path}${sep}source=${CHAT_SOURCE}&t=${Date.now()}`;
+  const answer = await chat.run(url, false, true);
+  return checkChatAnswer(answer, path) as T;
+}
+
+/**
+ * POSTs a form to an api.weibo.com WebIM endpoint (`/webim/...`) with `source` included.
+ */
+export async function chatPost<T = any>(path: string, form: Record<string, string>): Promise<T> {
+  const answer = await chat.run(path, false, true, { ...form, source: CHAT_SOURCE });
+  return checkChatAnswer(answer, path) as T;
 }

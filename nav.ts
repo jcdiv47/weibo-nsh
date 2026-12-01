@@ -38,7 +38,11 @@ export type Route =
   /** Search within one account's posts, from their profile (their name for the field's hint). */
   | { name: "profile-search"; uid: string; userName?: string }
   /** An account's pictures and videos, from their profile. */
-  | { name: "album"; uid: string };
+  | { name: "album"; uid: string }
+  /** The user's group chats. */
+  | { name: "groups" }
+  /** A single group chat conversation. */
+  | { name: "group-chat"; id: string; title?: string };
 
 export const nav = createNavStack<Route>([{ name: "timeline" }]);
 
@@ -190,4 +194,12 @@ export const openProfileSearch = (user: User) => {
 /** `user`'s pictures and videos. */
 export const openAlbum = (user: User) => {
   if (user.id) nav.push({ name: "album", uid: user.id });
+};
+
+/** The user's group chats. */
+export const openGroups = () => nav.push({ name: "groups" });
+
+/** One group chat conversation. */
+export const openGroupChat = (group: { id: string; name?: string }) => {
+  if (group.id) nav.push({ name: "group-chat", id: group.id, title: group.name });
 };
