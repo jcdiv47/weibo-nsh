@@ -10,9 +10,13 @@ description = "Saves a downloaded picture or video into the user's photo library
 [dependencies]
 # nsh's crates at the commit of the nightly the app builds with (`nsh --version`), not crates.io's
 # 0.6.x: an app with Rust builds its runtime from wherever its crates take nsh, and the releases
-# lack what the app needs (files on iOS: `Share.show`'s files and `fs/promises` there). Move `rev`
-# with `nsh update nightly`, which otherwise stops naming both commits.
-nsh-core = { git = "https://github.com/longbridge/nsh", rev = "3f8ecd8b3c55ad6274c6babbf7ee55c4cd4ae359" }
+# lack what the app needs (files on iOS: `Share.show`'s files and `fs/promises` there). Move both
+# `rev`s together with `scripts/pin-nsh.sh` after `nsh update nightly`, which otherwise stops naming
+# both commits.
+nsh-core = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8" }
+# The system's share sheet (`Share` from "nsh-extra" in TSX), which left nsh's runtime for
+# `nsh-extra`. Listed here rather than in `nsh.json` so it moves with `nsh-core`'s commit.
+nsh-extra = { git = "https://github.com/longbridge/nsh", rev = "b36c78397f009d65c96a3e9b24488216f77884f8", features = ["share"] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
 block2 = "0.6.2"

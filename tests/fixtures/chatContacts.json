@@ -1,0 +1,54 @@
+{
+  "contacts": [
+    {
+      "user": {
+        "id": 1234567890,
+        "name": "Direct Message Friend",
+        "type": 1,
+        "avatar_large": "//tvax1.sinaimg.cn/crop.0.0.180.180/dm.jpg"
+      },
+      "message": {
+        "mid": "5000000000000001",
+        "text": "Should be filtered out",
+        "created_at": "Tue Dec 01 10:00:00 +0800 2026"
+      },
+      "unread_count": 2
+    },
+    {
+      "user": {
+        "id": "4891234567890123",
+        "name": "Design Fans",
+        "type": 2,
+        "round_avatar_large": "//tvax2.sinaimg.cn/crop.0.0.180.180/group1.jpg",
+        "is_top_user": true
+      },
+      "message": {
+        "mid": "5123456789012349",
+        "text": "Check out the new layout [允悲]",
+        "sender_id": 10001,
+        "sender_screen_name": "Alice",
+        "time": 1796100000,
+        "media_type": 0
+      },
+      "unread_count": 3
+    },
+    {
+      "user": {
+        "id": "4891234567890456",
+        "name": "Weekend Hikers",
+        "type": 2,
+        "avatar_large": "http://tvax3.sinaimg.cn/crop.0.0.180.180/group2.jpg",
+        "is_top_user": false
+      },
+      "message": {
+        "mid": "5123456789012300",
+        "text": "See you at 8am!",
+        "sender_id": 10002,
+        "sender_screen_name": "Bob",
+        "time": 1796090000,
+        "media_type": 0
+      },
+      "unread_count": 0
+    }
+  ]
+}

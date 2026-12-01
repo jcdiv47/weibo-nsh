@@ -11,7 +11,8 @@
 // Before the click the page asks for the file's first byte, so an answer that is no picture or
 // video (an expired link, a refusal) fails the save instead of saving an error page.
 import { rmdir, unlink } from "fs/promises";
-import { Share, signal, type ViewRef, type WebViewDownload } from "nsh";
+import { signal, type ViewRef, type WebViewDownload } from "nsh";
+import { Share } from "nsh-extra";
 import { PhotoLibrary } from "weibo-media";
 
 /** A save puts the file into the photo library: iOS. On Android a save could only open the share

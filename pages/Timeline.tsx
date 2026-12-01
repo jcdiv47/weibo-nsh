@@ -12,7 +12,7 @@ import { SavedNotice } from "../components/SavedNotice";
 import { StatusCard } from "../components/StatusCard";
 import { createFeed } from "../feed";
 import { Icon } from "../components/Icon";
-import { nav, openFavorites, openMe, openSearch } from "../nav";
+import { nav, openFavorites, openGroups, openMe, openSearch } from "../nav";
 import { createNews, mayCheck } from "../news";
 import { refreshed } from "../haptics";
 
@@ -59,6 +59,9 @@ export function Timeline() {
       scroll={scroll}
       right={
         <View class="flex-row items-center gap-2.5">
+          <GlassButton label={t("chat.groups_title")} onPress={openGroups} size="size-10">
+            <Icon name="message-circle" class="size-[22px] tint-ink" />
+          </GlassButton>
           <GlassButton label={t("search.title")} onPress={openSearch} size="size-10">
             <Icon name="search" class="size-[22px] tint-ink" />
           </GlassButton>

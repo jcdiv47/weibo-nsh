@@ -232,7 +232,7 @@ function Player(props: { video: VideoData; status?: Status }) {
       </If>
       <If when={error()}>
         <View class="pointer-events-none absolute inset-0 items-center justify-center p-6">
-          <Text class="text-center text-sm text-white">{t("video.error", { error: error() })}</Text>
+          <Text class="text-center text-sm text-white">{t("video.error", { error: error() ?? "" })}</Text>
         </View>
       </If>
       <View

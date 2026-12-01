@@ -1,0 +1,18 @@
+{
+  "join_groups": [
+    {
+      "id": "4891234567890123",
+      "name": "Design Fans",
+      "system_name": "Design Fans",
+      "round_avatar_s": "//tvax2.sinaimg.cn/crop.0.0.180.180/group1.jpg",
+      "member_count": 42
+    },
+    {
+      "id": "4891234567890999",
+      "name": "Quiet Reading Club",
+      "system_name": "Quiet Reading Club",
+      "round_avatar_s": "//tvax4.sinaimg.cn/crop.0.0.180.180/group3.jpg",
+      "member_count": 12
+    }
+  ]
+}

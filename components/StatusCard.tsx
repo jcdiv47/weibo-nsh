@@ -237,10 +237,12 @@ function PinnedLine() {
  */
 export function StatusCard(props: { status: Status; full?: boolean; trailing?: JSX.Element }) {
   const s = () => props.status;
-  const meta = () =>
-    [relativeTime(s().createdAt), s().source && t("post.via", { source: s().source }), !props.full && s().region]
+  const meta = () => {
+    const source = s().source;
+    return [relativeTime(s().createdAt), source && t("post.via", { source }), !props.full && s().region]
       .filter(Boolean)
       .join(" · ");
+  };
   return (
     <View
       role={props.full ? undefined : "button"}
@@ -285,7 +287,7 @@ export function StatusCard(props: { status: Status; full?: boolean; trailing?: J
           </If>
           <View class="flex-1" />
           <If when={s().region}>
-            <View class="flex-row items-center gap-1" accessibilityLabel={t("post.region", { region: s().region })}>
+            <View class="flex-row items-center gap-1" accessibilityLabel={t("post.region", { region: s().region ?? "" })}>
               <Icon name="map-pin" class="size-3.5 tint-ink-2" />
               <Text class="text-meta text-ink-2">{s().region}</Text>
             </View>

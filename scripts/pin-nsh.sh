@@ -33,10 +33,10 @@ esac
   exit 1
 }
 
-sed "s|^\(nsh-core = { git = \"$repository\", rev = \"\)[0-9a-f]\{40\}\(\" }\)|\1$full\2|" "$manifest" > "$manifest.new"
+sed "s|^\(nsh-[a-z]* = { git = \"$repository\", rev = \"\)[0-9a-f]\{40\}\"|\1$full\"|" "$manifest" > "$manifest.new"
 mv "$manifest.new" "$manifest"
 grep -q "rev = \"$full\"" "$manifest" || {
-  echo "pin-nsh: no nsh-core Git dependency to move in $manifest" >&2
+  echo "pin-nsh: no nsh Git dependency to move in $manifest" >&2
   exit 1
 }
 cargo update --quiet --manifest-path "$manifest" -p nsh-core

@@ -44,6 +44,18 @@ export const shapes = {
     required: ["idstr|id"],
     expected: ["screen_name", "avatar_large|avatar_hd|profile_image_url"],
   },
+  groupContact: {
+    required: ["user.id"],
+    expected: ["user.name|user.screen_name"],
+  },
+  joinedGroup: {
+    required: ["id"],
+    expected: ["name|system_name"],
+  },
+  groupMessage: {
+    required: ["id"],
+    expected: ["content|text", "time"],
+  },
 } satisfies Record<string, Shape>;
 
 function at(v: unknown, path: string): unknown {

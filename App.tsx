@@ -5,6 +5,7 @@ import { NavStack } from "nsh/base";
 import { t } from "nsh/i18n";
 import { emoticonList, forgetAccount } from "./api";
 import {
+  chat,
   DESKTOP_UA,
   get,
   LOGIN_URL,
@@ -25,6 +26,8 @@ import { nav } from "./nav";
 import { Album } from "./pages/Album";
 import { Edits } from "./pages/Edits";
 import { Favorites } from "./pages/Favorites";
+import { GroupChat } from "./pages/GroupChat";
+import { Groups } from "./pages/Groups";
 import { Post } from "./pages/Post";
 import { Profile } from "./pages/Profile";
 import { Replies } from "./pages/Replies";
@@ -160,6 +163,23 @@ function SearchBridge() {
   );
 }
 
+// The third bridge, for api.weibo.com's WebIM endpoints (group chat); hidden always, mounted once signed in.
+function ChatBridge() {
+  return (
+    <View class="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0">
+      <WebView
+        ref={(r) => chat.attach(r)}
+        src={chat.idleUrl}
+        userAgent={DESKTOP_UA}
+        class="flex-1"
+        onLoadStart={() => chat.onLoadStart()}
+        onLoad={(e) => chat.onLoad(e.url)}
+        onError={(e) => chat.onError(e)}
+      />
+    </View>
+  );
+}
+
 function App() {
   // Pages mount once the first sign-in succeeds and stay through later re-sign-ins (a session
   // that ran out). A sign-out ends them: whoever signs in next starts on a timeline of their own.
@@ -215,6 +235,10 @@ function App() {
                 return <ProfileSearch uid={route.uid} name={route.userName} />;
               case "album":
                 return <Album uid={route.uid} />;
+              case "groups":
+                return <Groups />;
+              case "group-chat":
+                return <GroupChat id={route.id} title={route.title} />;
             }
           }}
         </NavStack>
@@ -228,6 +252,7 @@ function App() {
       <Bridge />
       <If when={started()}>
         <SearchBridge />
+        <ChatBridge />
       </If>
     </View>
   );
