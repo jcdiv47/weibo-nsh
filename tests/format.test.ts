@@ -47,7 +47,8 @@ test("hours run to 23, then the date shows, with the year only when it is not th
 });
 
 test("the date is the device's, also near midnight, where UTC's would be a day off", () => {
-  // In any zone but UTC, one of these two falls on another day in UTC.
+  // In any zone more than half an hour off UTC (CI runs in Asia/Shanghai), one of these two falls on
+  // another day in UTC.
   for (const [hour, minute] of [[0, 30], [23, 30]]) {
     const then = new Date(2026, 10, 17, hour, minute).getTime();
     expect(ago("en", NOW - then)).toBe("Nov 17");
