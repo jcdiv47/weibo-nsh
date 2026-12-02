@@ -130,8 +130,6 @@ profile:
   posts: "微博"
 time:
   just_now: "刚刚"
-  minutes: "%{n}分钟前"
-  hours: "%{n}小时前"
 people:
   following: "关注"
   followers: "粉丝"

@@ -16,4 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-nsh
       - run: nsh check .
+      # Beijing time, where Weibo is used: in UTC, the runner's own, a date shown in UTC by mistake
+      # would look right (tests/format.test.ts).
       - run: nsh test
+        env:
+          TZ: Asia/Shanghai

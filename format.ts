@@ -20,18 +20,35 @@ export function relativeTime(s: string, now = Date.now()): string {
   return time === null ? s : timeAgo(time, now);
 }
 
-/** A moment (ms since the epoch) as a short relative time: "5m", "3h", "Nov 19". */
+// One `Intl.RelativeTimeFormat` per language, made on first use: lists format a time per row.
+// Its narrow style is the compact one ("5m ago", "5分钟前", the same text Weibo's own app shows in
+// Chinese).
+const relativeFormats = new Map<string, Intl.RelativeTimeFormat>();
+function relativeFormat(lang: string): Intl.RelativeTimeFormat {
+  let f = relativeFormats.get(lang);
+  if (!f) relativeFormats.set(lang, (f = new Intl.RelativeTimeFormat(lang, { style: "narrow", numeric: "always" })));
+  return f;
+}
+
+/** A moment (ms since the epoch) as a short relative time: "just now", "5m ago", "3h ago", then
+ * the date, "Nov 19" ("刚刚", "5分钟前", "3小时前", "11月19日"). */
 export function timeAgo(time: number, now = Date.now()): string {
   const minutes = Math.floor((now - time) / 60_000);
+  // Intl's word for this is "now" (现在); Weibo's is "just now" (刚刚), so it stays the app's own.
   if (minutes < 1) return t("time.just_now");
-  if (minutes < 60) return t("time.minutes", { n: minutes });
+  // In the language `t` shows rather than `locale()`'s, which Intl would take by itself: a language
+  // the app has no translations for would put its own words in an English or Chinese line.
+  const lang = t("meta.lang");
+  if (minutes < 60) return relativeFormat(lang).format(-minutes, "minute");
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return t("time.hours", { n: hours });
+  if (hours < 24) return relativeFormat(lang).format(-hours, "hour");
+  // The date on the device's calendar, as `fullTime` shows it: a post at 00:30 in Beijing is that
+  // day's there, not the day before's, as it would be in UTC.
   const d = new Date(time);
-  const year = d.getUTCFullYear();
-  const sameYear = year === new Date(now).getUTCFullYear();
-  if (chinese()) return `${sameYear ? "" : `${year}年`}${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}${sameYear ? "" : `, ${year}`}`;
+  const year = d.getFullYear();
+  const sameYear = year === new Date(now).getFullYear();
+  if (chinese()) return `${sameYear ? "" : `${year}年`}${d.getMonth() + 1}月${d.getDate()}日`;
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}${sameYear ? "" : `, ${year}`}`;
 }
 
 /** A Weibo date as a full local date and time to the minute: "2026-11-18 09:41". */

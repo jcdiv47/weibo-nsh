@@ -130,8 +130,6 @@ profile:
   posts: "Posts"
 time:
   just_now: "just now"
-  minutes: "%{n}m"
-  hours: "%{n}h"
 people:
   following: "Following"
   followers: "Followers"
