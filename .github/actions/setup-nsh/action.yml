@@ -3,9 +3,9 @@ description: Install the nsh CLI and put it on the PATH
 
 inputs:
   version:
-    description: A release tag such as v0.6.1, or nightly
-    # The app relies on nsh newer than 0.6.1 (see README), so it follows nightly.
-    default: nightly
+    description: A release tag such as v0.8.0, or nightly
+    # The release ext/weibo-media's nsh crates are at (its Cargo.toml): move them together.
+    default: v0.8.0
 
 runs:
   using: composite

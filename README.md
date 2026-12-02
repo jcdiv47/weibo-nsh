@@ -60,10 +60,9 @@ The UI follows a light/dark token palette defined in `theme.json` (`ground`, `we
 
 ### Prerequisites
 
-- [NSH CLI](https://nsh.dev) installed and on your `PATH`
-  - *Note:* Sharing downloaded media files on iOS requires an NSH version newer than `0.6.1`.
+- [NSH CLI](https://nsh.dev) `0.8.0` installed and on your `PATH` (`nsh update stable`)
 - [Rust](https://rustup.rs): the app has Rust of its own (`ext/weibo-media`, listed in `nsh.json` `"rust"`), which NSH builds with the app.
-  - It takes NSH's crates at the installed nightly's commit (crates.io's `0.6.x` lacks what the app needs). After `nsh update nightly`, run `scripts/pin-nsh.sh` to move that commit along; NSH stops with both commits named until you do. CI runs it after installing the latest nightly.
+  - It takes NSH's crates from crates.io at the same release as the CLI. To move to a newer NSH, change the version in `ext/weibo-media/Cargo.toml` and the `version` default in `.github/actions/setup-nsh/action.yml` together.
 
 ### Run Locally
 
@@ -122,7 +121,6 @@ The test suite runs all API parsers against real-shaped responses in `tests/fixt
 ├── drift.ts         # Response schema checks and drift reporting
 ├── download.ts      # Streaming image/video download, save-to-Photos and share orchestration
 ├── ext/weibo-media/ # The app's own Rust: saving to the iOS photo library
-├── scripts/         # pin-nsh.sh: points ext/ at the installed nightly's NSH crates
 ├── saved.ts         # Local on-device page cache (40-entry LRU, cleared on sign-out)
 ├── pages/           # Screen views (Timeline, Post, Replies, Edits, Profile, Search, Topic, Favorites, People)
 ├── components/      # Shared native UI components (Header, Glass, StatusCard, RichText, VideoPlayer, ImageViewer, …)
