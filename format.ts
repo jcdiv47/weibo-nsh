@@ -42,11 +42,13 @@ export function timeAgo(time: number, now = Date.now()): string {
   if (minutes < 60) return relativeFormat(lang).format(-minutes, "minute");
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return relativeFormat(lang).format(-hours, "hour");
+  // The date on the device's calendar, as `fullTime` shows it: a post at 00:30 in Beijing is that
+  // day's there, not the day before's, as it would be in UTC.
   const d = new Date(time);
-  const year = d.getUTCFullYear();
-  const sameYear = year === new Date(now).getUTCFullYear();
-  if (chinese()) return `${sameYear ? "" : `${year}年`}${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}${sameYear ? "" : `, ${year}`}`;
+  const year = d.getFullYear();
+  const sameYear = year === new Date(now).getFullYear();
+  if (chinese()) return `${sameYear ? "" : `${year}年`}${d.getMonth() + 1}月${d.getDate()}日`;
+  return `${MONTHS[d.getMonth()]} ${d.getDate()}${sameYear ? "" : `, ${year}`}`;
 }
 
 /** A Weibo date as a full local date and time to the minute: "2026-11-18 09:41". */
