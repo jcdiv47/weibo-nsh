@@ -179,6 +179,10 @@ function Player(props: { video: VideoData; status?: Status }) {
       <Video
         ref={(r) => (ref = r as VideoRef)}
         src={qualities[quality()].url}
+        // Weibo's frame of the video, shown fitted as the video is until its first frame is ready,
+        // so the player opens on the picture the post showed rather than black. The spinner turns
+        // over it while it loads.
+        poster={v.poster || undefined}
         paused={paused()}
         rate={rate()}
         audioSession="playback"
