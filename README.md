@@ -60,7 +60,7 @@ The UI follows a light/dark token palette defined in `theme.json` (`ground`, `we
 
 ### Prerequisites
 
-- [NSH CLI](https://nsh.dev) `0.8.0` installed and on your `PATH` (`nsh update stable`)
+- [NSH CLI](https://nsh.dev) `0.11.1` installed and on your `PATH` (`nsh upgrade stable`)
 - [Rust](https://rustup.rs): the app has Rust of its own (`ext/weibo-media`, listed in `nsh.json` `"rust"`), which NSH builds with the app.
   - It takes NSH's crates from crates.io at the same release as the CLI. To move to a newer NSH, change the version in `ext/weibo-media/Cargo.toml` and the `version` default in `.github/actions/setup-nsh/action.yml` together.
 
