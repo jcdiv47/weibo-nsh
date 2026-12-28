@@ -20,19 +20,21 @@ test("a follow shows on its own account's row, and a refusal only on the refused
   const app = await open("./fixtures/SearchHarness.tsx");
   await app.press("id:open-results");
   await app.press("label:People");
-  await app.waitFor("label:Follow 雷军");
+  await app.waitFor("label:Follow 雷军199506");
 
+  // Not the first row's: headless runs (nsh 0.11.1) start a list without its content inset, which
+  // leaves that row under the search bar, where a press is refused as covered.
   // Both asked for at once: the rows wait on their own answers.
-  await app.press("label:Follow 雷军");
+  await app.press("label:Follow 雷军199506");
   await app.press("label:Follow 小米公司 & 生态");
   await app.press("id:answer");
 
   await app.waitFor("text:Retry");
   expect(app.count("text:Retry")).toBe(1);
   // The followed account says so; the refused one still offers to follow.
-  expect(app.shows("label:Follow 雷军")).toBe(false);
+  expect(app.shows("label:Follow 雷军199506")).toBe(false);
   expect(app.shows("label:Follow 小米公司 & 生态")).toBe(true);
-  expect(app.shows("label:Follow 雷军199506")).toBe(true);
+  expect(app.shows("label:Follow 雷军")).toBe(true);
   expect(app.count("text:Following")).toBe(1);
 });
 

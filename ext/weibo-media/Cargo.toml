@@ -10,10 +10,10 @@ description = "Saves a downloaded picture or video into the user's photo library
 [dependencies]
 # nsh's crates at the release the app builds with (`nsh --version`): an app with Rust builds its
 # runtime from wherever its crates take nsh, so these move with the nsh in `.github/actions/setup-nsh`.
-nsh-core = "0.8.0"
+nsh-core = "0.11.1"
 # The system's share sheet (`Share` from "nsh-extra" in TSX), which left nsh's runtime for
 # `nsh-extra`. Listed here rather than in `nsh.json` so it moves with `nsh-core`'s version.
-nsh-extra = { version = "0.8.0", features = ["share"] }
+nsh-extra = { version = "0.11.1", features = ["share"] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
 block2 = "0.6.2"
