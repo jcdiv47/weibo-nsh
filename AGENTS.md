@@ -14,7 +14,7 @@ page's own same-origin `fetch` (`bridge.ts`). The app never sees the password or
 - `api.ts`: every weibo.com endpoint. Each answer goes through a `parse...` function. `drift.ts`
   checks the fields a screen needs and throws `WeiboChanged` when they're gone.
 - `feed.ts` (paged lists), `news.ts` (the timeline's new posts count), `saved.ts` (first pages kept on the device), `bounded.ts` (size-capped in-memory maps), `haptics.ts` (the taps played on iOS), `download.ts`, `format.ts`,
-  `emoticons.ts`, `diff.ts`.
+  `emoticons.ts`, `diff.ts`, `segments.ts` (mentions, topics and addresses in text), `markdown.ts` (Markdown in posts).
 - `locales/en.yml`, `locales/zh.yml`: every UI string, read with `t()` from `nsh/i18n`.
 - `theme.json` (color tokens, light and dark), `nsh.json` (app config, type scale, capabilities).
 - `icon.png`: the app icon (1024×1024), named by `nsh.json` so every package carries it.

@@ -12,8 +12,8 @@ import { failed, toggledOn } from "../haptics";
 import { openEdits, opening, openPost, openProfile } from "../nav";
 import { Icon, type IconName } from "./Icon";
 import { openViewer } from "./ImageViewer";
+import { PostText } from "./PostText";
 import { openRepostStatus } from "./ReplySheet";
-import { RichText } from "./RichText";
 import { openVideo } from "./VideoPlayer";
 
 /** The badge's color for each kind of verification, as Weibo colors its V's. */
@@ -161,13 +161,16 @@ function VideoCard(props: { video: Video; status: Status }) {
 function Body(props: { status: Status; lines?: number; selectable?: boolean }) {
   return (
     <>
-      <RichText
+      <PostText
         text={props.status.text}
+        cut={props.status.isLongText}
+        blocks={!props.lines}
+        selectable={props.selectable}
         links={props.status.links}
         pics={props.status.pics}
         onVideo={props.status.video ? () => openVideo(props.status.video!, props.status) : undefined}
         more={props.lines && props.status.isLongText ? t("post.full_text") : undefined}
-        class={`${props.selectable ? "select-text " : ""}text-body text-ink ${props.lines === 8 ? "line-clamp-8" : props.lines === 6 ? "line-clamp-6" : ""}`}
+        class={`text-body text-ink ${props.lines === 8 ? "line-clamp-8" : props.lines === 6 ? "line-clamp-6" : ""}`}
       />
       <Pictures pics={props.status.pics} />
       <If when={props.status.video}>{(v) => <VideoCard video={v()} status={props.status} />}</If>
