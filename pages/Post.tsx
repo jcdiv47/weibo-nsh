@@ -14,8 +14,8 @@ import { Icon } from "../components/Icon";
 import { createPageScroll, Page, type PageScroll } from "../components/Header";
 import { Spinner } from "../components/Spinner";
 import { GLASS_PRESS, glass } from "../components/Glass";
+import { PostText } from "../components/PostText";
 import { openComment, openReply, openRepost, openRepostStatus } from "../components/ReplySheet";
-import { RichText } from "../components/RichText";
 import { SavedNotice } from "../components/SavedNotice";
 import { Avatar, likeOf as likeState, StatusCard, toggleLike } from "../components/StatusCard";
 import { TabBar, type TabItem } from "../components/TabBar";
@@ -303,7 +303,7 @@ function RepostRow(props: { repost: Status }) {
           </Text>
           <Text class="text-xs text-ink-3">{relativeTime(s().createdAt)}</Text>
         </View>
-        <RichText text={s().text} links={s().links} class="text-body text-ink" />
+        <PostText text={s().text} cut={s().isLongText} links={s().links} class="text-body text-ink" />
       </View>
     </View>
   );
